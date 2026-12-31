@@ -197,7 +197,7 @@ public class MultiheartHelperModule : EverestModule {
             string sid = heartID.Split("_@@_")[0];
             string heart = heartID.Split("_@@_")[1];
 
-            if(multiheartData.TryGetValue(sid.Replace("_","/"), out var multiheart))
+            if(multiheartData.TryGetValue(sid, out var multiheart))
             {
                 return MTN.Journal[multiheart.Hearts.FirstOrDefault(h => h.Name.ToLower() == heart)?.Texture ?? orig.AtlasPath];
             }
@@ -298,7 +298,7 @@ public class MultiheartHelperModule : EverestModule {
             MultiheartMetadata meta;
             if (Everest.Content.TryGet("Maps/" + map.Mode[0].Path + ".multiheart.meta", out ModAsset metaFile) && metaFile.TryDeserialize(out meta))
             {
-                multiheartData[map.SID] = multiheartData[map.SID.ToLower()] = meta;
+                multiheartData[map.SID] = multiheartData[map.SID.ToLower().DialogKeyify()] = meta;
             }
 
             AreaItemMetadata itemMeta;
